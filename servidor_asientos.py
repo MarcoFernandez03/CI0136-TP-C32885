@@ -24,6 +24,17 @@ class ManejadorReservas(socketserver.StreamRequestHandler):
         return
       if not linea:
         return # Cierre de conexión por parte del cliente
+      if len(linea) >= MAX_MENSAJE and not linea.endswith(b"\n"):
+        self._responder({"estado": "ERROR", "mensaje": f"El mensaje excede el tamaño máximo de {MAX_MENSAJE} bytes"})
+        return
+
+      print(f"[SERVIDOR] {origen}: {linea.decode('utf-8').strip()}")
+      respuesta, cerrar = procesar_linea(linea, self.server.inventario)
+      print(f"[SERVIDOR] {origen}: {json.dumps(respuesta)}")
+      if not self._responder(respuesta):
+        print(f"[SERVIDOR] {origen}: error al enviar la respuesta al cliente")
+        return
+      
       if cerrar:
         threading.Thread(target=self.server.shutdown, daemon=True).start() # Cierra el servidor
         return

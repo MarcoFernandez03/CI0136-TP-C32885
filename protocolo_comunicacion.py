@@ -13,7 +13,7 @@ def procesar_linea(linea, inventario):
       linea = linea.decode("utf-8")
     mensaje = json.loads(linea)
   except ValueError:
-    return _error("No es un mensaje JSON válido"), False
+    return _error("No es un mensaje JSON valido"), False
 
   if not isinstance(mensaje, dict):
     return _error("La solicitud debe ser un objeto JSON"), False
