@@ -34,3 +34,5 @@ def procesar_linea(linea, inventario):
   # Comando de cierre del servidor
   if comando == "CERRAR":
     return {"estado": "OK", "mensaje": "Servidor cerrando"}, True
+
+  return _error(f"Comando desconocido: {comando!r}"), False
